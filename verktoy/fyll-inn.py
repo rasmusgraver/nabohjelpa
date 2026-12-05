@@ -63,14 +63,18 @@ def main() -> None:
         dst = ROOT / "assets" / "portrett.jpg"
         shutil.copyfile(src, dst)
         alt = f"Portrett av {a.navn}"
-        for name in ["index.html"]:
-            path = ROOT / name
-            text = path.read_text(encoding="utf-8")
-            text = text.replace(
-                '<div class="person-photo" aria-hidden="true">\n      <span>[bilde]</span>\n    </div>',
-                f'<div class="person-photo">\n      <img src="assets/portrett.jpg" alt="{alt}">\n    </div>',
-            )
-            path.write_text(text, encoding="utf-8")
+        block = (
+            '<div class="person-photo">\n'
+            f'      <img src="assets/portrett.jpg" alt="{alt}">\n'
+            "    </div>"
+        )
+        path = ROOT / "index.html"
+        text = path.read_text(encoding="utf-8")
+        if "<!-- person-photo -->" in text:
+            text = text.replace("<!-- person-photo -->", block)
+        elif 'class="person-photo"' not in text:
+            sys.exit("Fant ingen plass for portrett i index.html")
+        path.write_text(text, encoding="utf-8")
 
     leftovers = []
     for name in PAGES:

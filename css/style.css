@@ -259,7 +259,8 @@ footer a { color: var(--muted); }
 .honest p { margin-top: 0; }
 .honest p + p { margin-top: 12px; }
 
-.person { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: start; }
+.person { display: grid; grid-template-columns: minmax(0, 720px); gap: 48px; align-items: start; }
+.person:has(.person-photo) { grid-template-columns: 1fr 220px; }
 .person-photo {
   aspect-ratio: 3 / 4; border: 1px dashed var(--rule); border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
