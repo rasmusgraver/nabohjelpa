@@ -67,20 +67,21 @@ nav .tel:hover { background: var(--green); color: var(--lin); text-decoration: n
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(90deg, var(--lin) 0%, var(--lin) 42%, rgba(250,246,240,0) 55%);
+  background: linear-gradient(90deg, var(--lin) 0%, var(--lin) 44%, rgba(250,246,240,0) 58%);
   pointer-events: none;
 }
 .hero-text {
   position: relative; z-index: 2;
   padding: 72px 40px 72px max(28px, calc((100vw - var(--max)) / 2 + 28px));
   display: flex; flex-direction: column; justify-content: center;
-  max-width: 560px;
+  max-width: 620px;
 }
 .kicker {
   font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--terra); margin-bottom: 22px;
 }
-.hero h1 { font-size: clamp(32px, 3.8vw, 50px); }
+.hero h1 { font-size: clamp(32px, 3.6vw, 47px); }
+section[id] { scroll-margin-top: 84px; }
 .lede {
   margin-top: 24px; font-size: clamp(17px, 1.5vw, 20px);
   color: var(--green-soft); max-width: 30ch;
@@ -179,6 +180,73 @@ footer a { color: var(--muted); }
 
 /* ---------- responsive ---------- */
 
+/* ---------- to målgrupper ---------- */
+
+.duo-section { padding: 0 0 84px 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.duo-card {
+  display: block; text-decoration: none; color: var(--green);
+  background: var(--lin-deep); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 32px 30px 28px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.duo-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.duo-card h2 { font-size: 25px; margin-bottom: 10px; }
+.duo-card p { color: var(--green-soft); font-size: 16px; }
+.duo-cta {
+  display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 500;
+  border-bottom: 1px solid rgba(47,79,58,.35); padding-bottom: 2px;
+}
+
+/* ---------- kategorikort ---------- */
+
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 48px; }
+.cat-card {
+  background: var(--lin); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 24px 22px;
+}
+.cat-card .ico { width: 30px; height: 30px; color: var(--terra); margin-bottom: 14px; display: block; }
+.cat-card h3 { font-size: 18px; margin-bottom: 6px; }
+.cat-card p { font-size: 15px; color: var(--green-soft); }
+
+/* ---------- to kolonner, tillit, person ---------- */
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.h2-sm { font-size: clamp(24px, 2.8vw, 30px); }
+.two-col p, .trust p, .honest p, .person p { color: var(--green-soft); margin-top: 14px; }
+.two-col > div > p:first-of-type { margin-top: 18px; }
+
+.trust { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; max-width: 940px; }
+.trust div { display: flex; gap: 14px; align-items: baseline; }
+.honest {
+  margin-top: 40px; max-width: 760px; padding: 22px 24px;
+  background: var(--lin); border-left: 2px solid var(--terra);
+}
+.honest p { margin-top: 0; }
+.honest p + p { margin-top: 12px; }
+
+.person { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: start; }
+.person-photo {
+  aspect-ratio: 3 / 4; border: 1px dashed var(--rule); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 13px; background: var(--lin-deep);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq { border-top: 1px solid var(--rule); padding: 18px 0; }
+.faq:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary {
+  cursor: pointer; list-style: none; font-size: 17px; font-weight: 500;
+  display: flex; justify-content: space-between; gap: 20px; align-items: baseline;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--terra); font-size: 22px; line-height: 1; }
+.faq[open] summary::after { content: "–"; }
+.faq p { margin-top: 14px; color: var(--green-soft); }
+
+/* ---------- responsive ---------- */
+
 @media (max-width: 900px) {
   nav { display: none; }
   .hero { display: block; min-height: 0; }
@@ -189,5 +257,12 @@ footer a { color: var(--muted); }
   .steps { grid-template-columns: 1fr; gap: 32px; }
   .not-list { grid-template-columns: 1fr; }
   .cats { grid-template-columns: 1fr; gap: 32px; }
+  .duo { grid-template-columns: 1fr; }
+  .duo-section { padding-bottom: 56px; }
+  .cat-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two-col { grid-template-columns: 1fr; gap: 40px; }
+  .trust { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person-photo { max-width: 220px; }
   section { padding: 60px 0; }
 }
