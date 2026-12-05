@@ -91,8 +91,8 @@ nav .tel:hover { background: var(--green); color: var(--lin); text-decoration: n
 .btn.ghost:hover { background: rgba(47,79,58,.06); opacity: 1; }
 .fine { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
-.hero-img { position: relative; min-height: 420px; }
-.hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-img { position: relative; min-height: 520px; align-self: stretch; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; display: block; }
 
 /* ---------- sections ---------- */
 
